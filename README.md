@@ -34,10 +34,13 @@ Notre pipeline s'articule en **4 étapes** :
 
 ![Architecture](architecture/architecture.png)
 
+## 2. Vidéo de Présentation
 
+La vidéo de présentation complète de l'approche et des résultats (`0.8811 AUC`) est disponible directement dans le dépôt :
+ **[Télécharger / Voir la vidéo de présentation](architecture/video.mp4)**
 ---
 
-## 2. Résultats sur Validation
+## 3. Résultats sur Validation
 
 Évaluation réalisée sur `valid.parquet` (10 000 interactions / 2 000 sessions de 5 candidats) :
 
@@ -48,7 +51,7 @@ Notre pipeline s'articule en **4 étapes** :
 
 ---
 
-## 3. Structure du Dépôt
+## 4. Structure du Dépôt
 
 ```text
 ├── README.md                  
@@ -67,16 +70,17 @@ Notre pipeline s'articule en **4 étapes** :
     └── mm-bst-dcnv2-final.ipynb  
 ```
 
-## 4. Installation & Exécution
 
-### 4.1 Installation des dépendances
+## 5. Installation & Exécution
+
+### 5.1 Installation des dépendances
 
 ``` bash
 git clone [https://github.com/](https://github.com/)<votre-utilisateur>/WWW2025-MMCTR-Task2.git
 cd WWW2025-MMCTR-Task2
 pip install -r requirements.txt
 ```
-### 4.2 Préparation des données
+### 5.2 Préparation des données
 **Placez les fichiers officiels du dataset MicroLens_1M_x2 dans le dossier data/ :**
 
 	- data/train.parquet
@@ -87,7 +91,7 @@ pip install -r requirements.txt
 
 	- data/item_info.parquet
 
-### 4.3 Entraînement & Inférence
+### 5.3 Entraînement & Inférence
 ```bach
 # 1. Entraîner le modèle unique MM_BST_DCNv2
 python src/train.py --config config/dataset_config.yaml
