@@ -1,0 +1,32 @@
+data:
+  train_path: "data/train.parquet"
+  valid_path: "data/valid.parquet"
+  test_path: "data/test_unlabeled.parquet"
+  item_info_path: "data/item_info.parquet"
+  max_seq_len: 50
+  num_items: 91718        
+  num_tags: 10000         
+  max_tags_per_item: 5
+  mm_emb_dim: 128
+
+model:
+  name: "MM_BST_DCNv2"
+  embed_dim: 128
+  num_heads: 4
+  num_transformer_layers: 2
+  num_cross_layers: 3
+  mlp_dims: [256, 128, 64]
+  dropout: 0.1
+
+training:
+  batch_size: 8192
+  epochs: 10
+  learning_rate: 0.001
+  weight_decay: 0.00001
+  checkpoint_path: "checkpoints/best_mm_bst_dcnv2.pt"
+  seed: 42
+
+inference:
+  group_size: 5           
+  output_csv: "prediction.csv"
+  output_zip: "prediction.csv.zip"
